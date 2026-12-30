@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EcoCommunity | Renewable Energy Portal</title>
+<meta name="description" content="Learn about renewable energy, plan rooftop solar, audit your appliances and save electricity.">
+<style>
+:root{--bg:#f3f8f5;--card:#fff;--ink:#10291f;--mute:#587066;--green:#157a52;--line:#dbe8e1}
+.dark{--bg:#0c1713;--card:#14251e;--ink:#e8f4ee;--mute:#9db8ac;--green:#35b882;--line:#264036}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,Segoe UI,Roboto,sans-serif}
+.nav{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:12px 5%;background:var(--card);border-bottom:1px solid var(--line)}
+.brand{font-weight:800;font-size:1.2rem;color:var(--green);text-decoration:none}nav{display:flex;gap:18px;align-items:center}nav a{color:var(--ink);text-decoration:none;font-size:.95rem}
+.icon{background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:4px 10px;cursor:pointer}#menu{display:none}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center;padding:60px 8%;background:linear-gradient(135deg,#0d3b2e,#157a52 60%,#2a8fb0);color:#fff}
+.hero h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.15;margin:.3em 0}.hero h1 span{color:#ffd35c}.tag{text-transform:uppercase;letter-spacing:2px;font-size:.8rem}
+.hero svg{width:100%;max-width:440px}.blades{transform-origin:246px 110px;animation:spin 6s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.blades{animation:none}html{scroll-behavior:auto}}
+.btn{display:inline-block;background:#ffc83d;color:#1b2a12;border:0;border-radius:30px;padding:11px 22px;font-weight:700;text-decoration:none;cursor:pointer}
+.ghost{background:transparent;border:2px solid currentColor;color:inherit}
+main{max-width:1100px;margin:auto;padding:0 20px}section{scroll-margin-top:70px}main section{padding:46px 0 0}h2{margin:0;font-size:1.8rem}.sub{color:var(--mute);margin-top:4px}
+.grid{display:grid;gap:18px}.four{grid-template-columns:repeat(4,1fr)}.two{grid-template-columns:1fr 1.3fr}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:14px 0;box-shadow:0 6px 20px #0000000d;min-width:0}
+.pick{text-align:left;cursor:pointer;color:var(--ink);font:inherit;transition:transform .2s}.pick:hover,.pick.on{transform:translateY(-4px);border-color:var(--green)}.pick span{font-size:2.2rem}
+label{display:block;margin-bottom:12px;font-weight:600}input,select,textarea{display:block;width:100%;margin-top:5px;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat{background:var(--bg);border-radius:12px;padding:14px}.stat b{display:block;font-size:1.5rem;color:var(--green)}.stat small,.small{color:var(--mute)}
+svg text{fill:var(--mute);font-size:12px}#chart{width:100%}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left}td input{width:80px;margin:0}
+.big{font-size:1.15rem;font-weight:700;color:var(--green)}.check{display:flex;gap:10px;font-weight:400}.check input{width:auto;margin:0}
+.bar{height:12px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}.right{border-color:#1fa567;background:#1fa56733}.wrong{border-color:#d9534f;background:#d9534f33}
+footer{text-align:center;padding:40px 20px;color:var(--mute)}
+@media(max-width:850px){.four{grid-template-columns:1fr 1fr}.two,.hero{grid-template-columns:1fr}#menu{display:block}nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--card);flex-direction:column;padding:16px}nav.open{display:flex}}
+@media(max-width:480px){.four,.stats{grid-template-columns:1fr}}
+@media print{.nav,.hero,#resources,#finder,#habits,#quiz,#feedback,footer{display:none}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#top">☀ EcoCommunity</a>
+  <button id="menu" class="icon" aria-label="Open menu">☰</button>
+  <nav id="links">
+    <a href="#resources">Resources</a><a href="#planner">Solar Planner</a><a href="#audit">Energy Audit</a><a href="#finder">Option Finder</a><a href="#habits">Habits</a><a href="#quiz">Quiz</a><a href="#about">About</a>
+    <button id="theme" class="icon" aria-label="Toggle dark mode">◐</button>
+  </nav>
+</header>
+
+<section id="top" class="hero">
+  <div>
+    <p class="tag">Community Renewable Energy Awareness &amp; Management</p>
+    <h1>Power your home.<br><span>Protect your planet.</span></h1>
+    <p>Understand clean energy, estimate what rooftop solar could save you, and find where your electricity goes.</p>
+    <a class="btn" href="#planner">Plan my solar</a> <a class="btn ghost" href="#resources">Explore resources</a>
+  </div>
+  <svg viewBox="0 0 320 260" role="img" aria-label="House with solar panels and a wind turbine">
+    <circle cx="260" cy="55" r="30" fill="#ffc83d"/>
+    <path d="M0 225 Q90 190 180 220 T320 210 V260 H0Z" fill="#2f9e69"/>
+    <rect x="60" y="140" width="120" height="85" fill="#f4f7f5"/><polygon points="45,145 120,85 195,145" fill="#17483a"/>
+    <polygon points="126,99 180,142 158,142 110,103" fill="#3d8bfd"/>
+    <rect x="105" y="175" width="30" height="50" fill="#e8a33d"/>
+    <rect x="243" y="110" width="6" height="105" fill="#dfe7e3"/>
+    <g class="blades"><path d="M246 110 L241 60 L251 60Z M246 110 L292 131 L287 140Z M246 110 L205 139 L200 130Z" fill="#fff"/></g>
+    <circle cx="246" cy="110" r="6" fill="#17483a"/>
+  </svg>
+</section>
+
+<main>
+<section id="resources"><h2>Renewable resources</h2><p class="sub">Select a card to learn more.</p><div class="grid four" id="cards"></div><div id="detail" class="card" hidden></div></section>
+
+<section id="planner"><h2>Smart solar planner</h2><p class="sub">Indicative size, savings, subsidy and payback for your home.</p>
+<div class="grid two">
+  <form class="card" id="solar">
+    <label>Monthly electricity use (units)<input id="units" type="number" min="1" value="250" required></label>
+    <label>Tariff (₹ per unit)<input id="tariff" type="number" min="0.1" step="0.1" value="7" required></label>
+    <label>Shade-free roof area (sq ft)<input id="roof" type="number" min="0" value="300" required></label>
+    <label>Installed cost per kW (₹)<input id="cost" type="number" min="1" value="60000" required></label>
+  </form>
+  <div class="card" aria-live="polite"><div id="stats" class="stats"></div><p id="note" class="small"></p></div>
+</div>
+<div class="card"><h3>Money saved over time</h3><svg id="chart" viewBox="0 0 640 240" role="img" aria-label="Cumulative savings compared with net cost"></svg></div>
+<details class="card"><summary>Assumptions used</summary><ul>
+<li>1 kW produces about 4 units per day (30 days a month).</li><li>About 100 sq ft of shade-free roof is needed per kW.</li>
+<li>Central subsidy under PM Surya Ghar: ₹30,000 per kW for the first 2 kW, ₹18,000 for the third, maximum ₹78,000. Check eligibility and current rules.</li>
+<li>About 0.71 kg of CO₂ is avoided per unit (approximate India grid value).</li><li>Flat tariff. Slab rates, fixed charges, export credit, maintenance and panel ageing are not included.</li></ul></details>
+</section>
+
+<section id="audit"><h2>Appliance energy audit</h2><p class="sub">Change quantity and hours to see what uses the most power.</p>
+<div class="card scroll"><table><thead><tr><th>Appliance</th><th>Watts</th><th>Qty</th><th>Hours/day</th><th>Units/month</th><th>Share</th></tr></thead><tbody id="apps"></tbody></table><p id="auditSum" class="big"></p><button class="btn" id="use">Use this in the solar planner</button></div></section>
+
+<section id="finder"><h2>Which option suits you?</h2><form class="card" id="find">
+<label>Is your roof or yard sunny most of the day?<select id="f1"><option value="y">Yes</option><option value="n">No</option></select></label>
+<label>Do you have cattle or plenty of food waste?<select id="f2"><option value="n">No</option><option value="y">Yes</option></select></label>
+<label>Is your area open and windy?<select id="f3"><option value="n">No</option><option value="y">Yes</option></select></label>
+<label>Is there a stream that flows all year?<select id="f4"><option value="n">No</option><option value="y">Yes</option></select></label>
+<div id="match" class="big" aria-live="polite"></div></form></section>
+
+<section id="habits"><h2>Green habits score</h2><div class="card"><div id="checks"></div><div class="bar"><i id="fill"></i></div><p id="score" class="big"></p></div></section>
+
+<section id="quiz"><h2>Test your energy knowledge</h2><div class="card" id="qbox" aria-live="polite"></div></section>
+
+<section id="feedback"><h2>Share your feedback</h2>
+<form class="card" name="feedback" method="POST" data-netlify="true" netlify-honeypot="bot">
+<input type="hidden" name="form-name" value="feedback"><p hidden><input name="bot"></p>
+<label>Name<input name="name" required></label><label>Message<textarea name="message" rows="4" required></textarea></label><button class="btn">Send</button></form></section>
+
+<section id="about"><h2>About the project</h2><div class="card">
+<p>A community project of the Department of Computer Science and Engineering, Jain Institute of Technology, Davangere.</p>
+<p><b>Problem:</b> Renewable energy information is scattered, and households find it hard to estimate the benefit of each option.</p>
+<p><b>Team:</b> Sumit B P (4JD25CS221), Suvidha D Goneppanvar (4JD25CS224), Vishal Kumar H S (4JD25CS249), Yukta R Devagiri (4JD25CS254)</p>
+<p><b>Guide:</b> USHA K, Assistant Professor, Dept. of CS&amp;E</p></div></section>
+</main>
+<footer>Estimates are for awareness and planning only. Actual savings depend on local conditions and system details. <button class="btn ghost" onclick="print()">Print my plan</button></footer>
+<script>
+const $ = id => document.getElementById(id);
+const rupee = n => '₹' + Math.round(n).toLocaleString('en-IN');
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+// theme and menu
+if (load('dark', false)) document.documentElement.classList.add('dark');
+$('theme').onclick = () => save('dark', document.documentElement.classList.toggle('dark'));
+$('menu').onclick = () => $('links').classList.toggle('open');
+$('links').onclick = e => { if (e.target.tagName === 'A') $('links').classList.remove('open'); };
+
+// resources
+const R = [
+  ['☀️', 'Solar', 'Panels turn sunlight into electricity; solar heaters warm water.', 'Needs a shade-free roof. Keep panels clean.'],
+  ['🌬️', 'Wind', 'Turbines turn moving air into electricity.', 'Needs open land with steady wind. Check local wind data first.'],
+  ['🌱', 'Biogas', 'Cattle dung and food waste produce cooking gas.', 'Needs a regular supply of waste and some space for a digester.'],
+  ['💧', 'Hydropower', 'Flowing water turns a small turbine.', 'Needs water all year and permission to use it.']];
+R.forEach(([icon, name, what, need]) => {
+  const b = document.createElement('button');
+  b.className = 'card pick';
+  b.innerHTML = `<span>${icon}</span><h3>${name}</h3><p>${what}</p>`;
+  b.onclick = () => {
+    document.querySelectorAll('.pick').forEach(x => x.classList.toggle('on', x === b));
+    $('detail').hidden = false;
+    $('detail').innerHTML = `<h3>${icon} ${name}</h3><p>${what}</p><p><b>Before you choose:</b> ${need}</p>`;
+  };
+  $('cards').append(b);
+});
+
+// solar planner
+function plan() {
+  const units = +$('units').value, tariff = +$('tariff').value, roof = +$('roof').value, rate = +$('cost').value;
+  if (!(units > 0 && tariff > 0 && rate > 0 && roof >= 0)) {
+    $('stats').innerHTML = ''; $('chart').innerHTML = ''; $('note').textContent = 'Enter values greater than zero.'; return;
+  }
+  const needed = Math.ceil(units / 120 * 2) / 2;
+  const fits = Math.floor(roof / 100 * 2) / 2;
+  const kw = Math.min(needed, fits);
+  if (kw <= 0) { $('stats').innerHTML = ''; $('chart').innerHTML = ''; $('note').textContent = 'At least 50 sq ft of shade-free roof is needed.'; return; }
+  const gen = kw * 120, monthly = Math.min(gen, units) * tariff, yearly = monthly * 12;
+  const subsidy = Math.min(78000, Math.min(kw, 2) * 30000 + Math.max(0, Math.min(kw, 3) - 2) * 18000);
+  const net = Math.max(0, kw * rate - subsidy), payback = net / yearly;
+  const co2 = Math.min(gen, units) * 12 * 0.71;
+  $('stats').innerHTML = [['System size', kw + ' kW'], ['Monthly saving', rupee(monthly)], ['Yearly saving', rupee(yearly)],
+    ['Estimated subsidy', rupee(subsidy)], ['Cost after subsidy', rupee(net)], ['Payback', payback.toFixed(1) + ' years'],
+    ['CO₂ avoided a year', Math.round(co2) + ' kg'], ['Bill after solar', rupee(Math.max(0, units - gen) * tariff) + '/month']]
+    .map(([a, b]) => `<div class="stat"><small>${a}</small><b>${b}</b></div>`).join('');
+  $('note').textContent = kw < needed ? `Your roof limits the size. About ${needed * 100} sq ft would cover your full use.` : 'Your roof can fit a system sized for your use.';
+  chart(net, yearly);
+}
+function chart(net, yearly) {
+  const years = [1, 3, 5, 10, 15, 20, 25], max = Math.max(net, yearly * 25);
+  const y = v => 205 - v / max * 180;
+  $('chart').innerHTML = years.map((n, i) => {
+    const x = 30 + i * 86, v = yearly * n;
+    return `<rect x="${x}" y="${y(v)}" width="52" height="${205 - y(v)}" rx="5" fill="${v >= net ? '#1fa567' : '#e8a33d'}"/>
+      <text x="${x + 26}" y="${y(v) - 6}" text-anchor="middle">${v >= 100000 ? (v / 100000).toFixed(1) + 'L' : Math.round(v / 1000) + 'k'}</text>
+      <text x="${x + 26}" y="224" text-anchor="middle">${n} yr</text>`;
+  }).join('') + `<line x1="20" x2="630" y1="${y(net)}" y2="${y(net)}" stroke="#d9534f" stroke-width="2" stroke-dasharray="6"/><text x="20" y="14">Dashed red line: cost after subsidy</text>`;
+}
+$('solar').oninput = plan;
+$('solar').onsubmit = e => e.preventDefault();
+
+// appliance audit
+const A = [['LED bulb', 9, 6, 5], ['Ceiling fan', 75, 3, 8], ['Refrigerator (average)', 60, 1, 24], ['Television', 80, 1, 4], ['Washing machine', 500, 1, 0.5], ['Water heater', 2000, 1, 0.5], ['Air conditioner', 1500, 0, 6], ['Water pump', 750, 1, 0.5]];
+$('apps').innerHTML = A.map((a, i) => `<tr><td>${a[0]}</td><td>${a[1]}</td><td><input type="number" min="0" value="${a[2]}" data-i="${i}" data-k="2" aria-label="${a[0]} quantity"></td><td><input type="number" min="0" max="24" step="0.5" value="${a[3]}" data-i="${i}" data-k="3" aria-label="${a[0]} hours per day"></td><td></td><td></td></tr>`).join('');
+let total = 0;
+function audit() {
+  const u = A.map(a => a[1] * Math.max(0, a[2]) * Math.min(24, Math.max(0, a[3])) * 30 / 1000);
+  total = u.reduce((s, v) => s + v, 0);
+  [...$('apps').rows].forEach((r, i) => {
+    r.cells[4].textContent = u[i].toFixed(1);
+    r.cells[5].textContent = total ? Math.round(u[i] / total * 100) + '%' : '0%';
+  });
+  const top = u.indexOf(Math.max(...u));
+  $('auditSum').textContent = total ? `Total: ${Math.round(total)} units a month. Biggest user: ${A[top][0]}.` : 'No appliances selected.';
+}
+$('apps').oninput = e => { A[e.target.dataset.i][e.target.dataset.k] = +e.target.value; audit(); };
+$('use').onclick = () => { $('units').value = Math.round(total); plan(); $('planner').scrollIntoView(); };
+
+// option finder
+function find() {
+  const m = [['f1', 'Solar'], ['f2', 'Biogas'], ['f3', 'Small wind'], ['f4', 'Micro hydropower']].filter(([id]) => $(id).value === 'y').map(x => x[1]);
+  $('match').textContent = m.length ? 'Worth exploring: ' + m.join(', ') : 'Start by saving energy, and ask about community or green power options.';
+}
+$('find').onchange = find;
+
+// habits
+const H = ['We use LED bulbs', 'We switch off unused lights and fans', 'We buy star-rated appliances', 'We unplug chargers after use', 'We use daylight where possible', 'We run the washing machine with full loads'];
+const done = load('habits', []);
+$('checks').innerHTML = H.map((h, i) => `<label class="check"><input type="checkbox" value="${i}" ${done.includes(i) ? 'checked' : ''}>${h}</label>`).join('');
+function score() {
+  const s = [...$('checks').querySelectorAll(':checked')].map(x => +x.value);
+  save('habits', s);
+  const p = Math.round(s.length / H.length * 100);
+  $('fill').style.width = p + '%';
+  $('score').textContent = `${p}% — ${p === 100 ? 'Energy champion!' : p >= 50 ? 'Good going.' : 'A few small changes will help.'}`;
+}
+$('checks').onchange = score;
+
+// quiz
+const Q = [['Which of these is a renewable resource?', ['Coal', 'Sunlight', 'Diesel'], 1], ['What is biogas mainly made from?', ['Organic waste', 'Sea water', 'Sand'], 0], ['What is one unit of electricity?', ['1 watt', '1 kWh', '1 volt'], 1], ['Which bulb uses the least power for the same light?', ['Incandescent', 'Halogen', 'LED'], 2]];
+let q = 0, right = 0;
+function ask() {
+  if (q === Q.length) {
+    $('qbox').innerHTML = `<p class="big">You scored ${right} out of ${Q.length}.</p><button class="btn">Try again</button>`;
+    $('qbox').querySelector('button').onclick = () => { q = right = 0; ask(); };
+    return;
+  }
+  const [text, opts, ans] = Q[q];
+  $('qbox').innerHTML = `<p><b>Question ${q + 1} of ${Q.length}:</b> ${text}</p>`;
+  opts.forEach((o, i) => {
+    const b = document.createElement('button');
+    b.className = 'opt'; b.textContent = o;
+    b.onclick = () => {
+      const all = $('qbox').querySelectorAll('.opt');
+      all.forEach(x => x.disabled = true);
+      all[ans].classList.add('right');
+      if (i === ans) right++; else b.classList.add('wrong');
+      setTimeout(() => { q++; ask(); }, 1100);
+    };
+    $('qbox').append(b);
+  });
+}
+plan(); audit(); find(); score(); ask();
+</script>
+</body>
+</html>
